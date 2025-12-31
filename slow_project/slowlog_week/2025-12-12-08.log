@@ -1,0 +1,9 @@
+# Time: 2025-12-12T08:03:00.000000Z
+# Query_time: 0.500  Lock_time: 0.000 Rows_sent: 8  Rows_examined: 600
+SET timestamp=1765545780;
+SELECT * FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 50;
+
+# Time: 2025-12-12T08:15:00.000000Z
+# Query_time: 0.700  Lock_time: 0.000 Rows_sent: 1  Rows_examined: 900
+SET timestamp=1765546500;
+SELECT * FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 50;

@@ -1,0 +1,44 @@
+# Time: 2025-12-18T08:01:02.123456Z
+# User@Host: app[app] @ 10.0.0.1 []
+# Query_time: 0.120  Lock_time: 0.000 Rows_sent: 10  Rows_examined: 100
+SET timestamp=1766044862;
+SELECT * FROM users WHERE id = 1;
+
+# Time: 2025-12-18T08:05:10.000000Z
+# User@Host: app[app] @ 10.0.0.1 []
+# Query_time: 0.950  Lock_time: 0.010 Rows_sent: 1  Rows_examined: 50000
+SET timestamp=1766045110;
+SELECT * 
+FROM orders
+WHERE user_id = 42
+ORDER BY created_at DESC
+LIMIT 50;
+
+# Time: 2025-12-18T08:12:00.000000Z
+# User@Host: app[app] @ 10.0.0.1 []
+# Query_time: 2.500  Lock_time: 0.000 Rows_sent: 100  Rows_examined: 1000000
+SET timestamp=1766045520;
+UPDATE orders
+SET status = 'DONE'
+WHERE created_at < '2025-01-01';
+
+# Time: 2025-12-18T08:20:00.000000Z
+# User@Host: app[app] @ 10.0.0.1 []
+SET timestamp=1766046000;
+SELECT * FROM missing_qtime;
+
+# Time: 2025-12-18T08:25:00.000000Z
+# Query_time: 0.800  Lock_time: 0.000 Rows_sent: 1  Rows_examined: 1000
+SET timestamp=1766046300;
+SELECT
+  id,
+  name
+FROM users
+WHERE name LIKE '%kim%'
+ORDER BY created_at DESC
+LIMIT 10;
+
+# Time: 2025-12-18T08:30:00.000000Z
+# Query_time: 1.200  Lock_time: 0.000 Rows_sent: 1  Rows_examined: 1000
+SET timestamp=1766046600;
+SELECT * FROM cut_off_table WHERE id =

@@ -1,0 +1,12 @@
+[project]
+name = "ai-kit"
+version = "0.1.0"
+description = "Prompt store for predictor/fixer (external to slow project)"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools]
+package-dir = {"" = "ai_kit"}
+
+[tool.setuptools.package-data]
+"ai_kit" = ["prompts/*.md"]
